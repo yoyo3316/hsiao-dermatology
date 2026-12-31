@@ -1047,3 +1047,152 @@ header .pill:hover {
     min-height: 10.5em;
   }
 }
+.art-note {
+  position: absolute;
+  right: 3%;
+  bottom: 4%;
+  padding: 4px 11px;
+  border-radius: 3px;
+  color: #57493b;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  background: #fffcf0d9;
+}
+.menu-tech {
+  padding-top: 12px;
+}
+.directory {
+  max-width: 1000px;
+  margin: auto;
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 25px auto;
+}
+.categories button {
+  padding: 9px 20px;
+  border-radius: 40px;
+  border: 1px solid #d7c8b6;
+  font-size: 14px;
+}
+.categories button[aria-pressed="true"] {
+  background: #866543;
+  border-color: #866543;
+  color: white;
+}
+.directory .list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+}
+.directory .list a {
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+.directory .list small {
+  min-width: 40px;
+}
+.guide-foot {
+  font-size: 14px;
+  text-align: center;
+  margin: 30px auto 0;
+}
+.guide-foot a {
+  white-space: nowrap;
+  text-decoration: underline;
+}
+.case-note,
+.reference {
+  padding: 26px 30px;
+  margin: 24px 0;
+  background: #f2ede5;
+  line-height: 2.1;
+}
+article .reference {
+  font-size: 14px;
+}
+.case-note h3 {
+  margin-top: 0;
+}
+.line-state {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.portrait {
+  width: min(100%, 420px);
+  margin: 0 auto 28px;
+}
+.feature .doctor-image {
+  object-position: 50% 25%;
+  max-height: 700px;
+}
+.with-photo .visual img {
+  object-position: 50% 25%;
+  transform: none;
+  filter: none;
+}
+@media (min-width: 701px) {
+  .a .with-photo .visual {
+    left: 43%;
+    width: 57%;
+  }
+  .a .with-photo .visual:after {
+    background: linear-gradient(90deg, #f6ebdc, transparent 30%);
+  }
+}
+@media (max-width: 1180px) {
+  nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+  header {
+    padding-inline: 3%;
+  }
+}
+@media (max-width: 1050px) {
+  nav {
+    display: none;
+  }
+  .tools .mobile {
+    display: flex;
+  }
+}
+@media (max-width: 850px) {
+  .directory .list {
+    grid-template-columns: 1fr;
+  }
+  .directory .list a {
+    font-size: 17px;
+  }
+  .categories button {
+    padding: 9px 15px;
+  }
+  .reference,
+  .case-note {
+    padding: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .art-note {
+    top: 12px;
+    bottom: auto;
+    font-size: 10px;
+  }
+  .categories {
+    gap: 6px;
+  }
+  .directory .list a {
+    padding: 16px 0;
+  }
+  .guide-foot {
+    text-align: left;
+  }
+  .with-photo .visual img {
+    object-position: 50% 14%;
+  }
+}

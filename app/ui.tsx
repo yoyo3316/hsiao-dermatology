@@ -19,7 +19,11 @@ import {
   name,
   facebook,
   route,
-  pagesPreview,
+  aesthetic,
+  beautyCall,
+  ig,
+  city,
+  portrait,
   full,
   address,
   map,
@@ -43,58 +47,26 @@ function Brand() {
     </a>
   );
 }
-const nav = pagesPreview
-  ? [
-      ["醫師介紹", "/doctor"],
-      ["門診資訊", "/visit"],
-      ["醫療設備", "/onda"],
-      ["肌膚需求", "/#needs"],
-      ["聯絡診所", "/#contact"],
-    ]
-  : [
-      ["關於診所", "/doctor"],
-      ["診療項目", "/visit"],
-      ["肌膚需求", "/#needs"],
-      ["醫美知識", "/#journal"],
-      ["門診資訊", "/#contact"],
-    ];
-const sub: Record<string, string[][]> = {
-  關於診所: [
-    ["蕭嘉蓉醫師", "/doctor"],
-    ["診所位置", "/#contact"],
-  ],
-  診療項目: [
-    ["皮膚科門診", "/visit"],
-    ["ONDA PRO", "/onda"],
-    ["依肌膚需求探索", "/#needs"],
-    ["醫美技術比較", "/compare"],
-  ],
-  醫美知識: [
-    ["肌膚專欄", "/#journal"],
-    ["技術比較", "/compare"],
-    ["常見問題", "/#faq"],
-  ],
-};
+const nav = [
+  ["醫師介紹", "/doctor"],
+  ["療程設備", "/treatments"],
+  ["肌膚需求", "/#needs"],
+  ["衛教專欄", "/#journal"],
+  ["療程案例", "/cases"],
+  ["門診資訊", "/visit"],
+];
+const sub: Record<string, string[][]> = {};
 const index = [
   ...nav,
-  ["ONDA PRO", "/onda", "醫美 療程 儀器 設備 微波"],
-  ...(!pagesPreview
-    ? [
-        [
-          "電波、音波與微波比較",
-          "/compare",
-          "醫美 療程 儀器 設備 拉提 輪廓 緊緻",
-        ],
-      ]
-    : []),
-  ["蕭嘉蓉醫師", "/doctor"],
-  ["皮膚科門診", "/visit", "療程 診療 電話 時間 地址 台南 臺南 預約 掛號"],
+  ...tech.map((t) => [t.title, "/" + t.slug, t.group + " " + t.lead]),
+  ...articles.map((a) => [a.title, "/" + a.slug, a.tag + " " + a.lead]),
   ...concerns.map((v, i) => [v, "/?need=" + i + "#needs"]),
-  ...articles.map((a) => [a.title, "/" + a.slug, a.tag + a.lead]),
+  ["蕭嘉蓉醫師", "/doctor"],
+  ["一診候診進度", queue, "叫號 排隊"],
+  ["門診時間與交通", "/visit#hours", "掛號 地圖 地址 台南"],
+  ["聯絡診所", "/#contact", "電話 醫美專線 Facebook IG LINE"],
   ["常見問題", "/#faq"],
-  ["如何閱讀術前術後照片", "/#photo-guide", "術前術後 對照 案例 照片 比較"],
-  ["一診候診進度", queue, "叫號 查號 排隊"],
-  ["看診時間與出發前清單", "/visit#hours", "報到 門診表 時段"],
+  ["如何閱讀術前術後照片", "/#photo-guide", "案例 對照"],
 ];
 export function Header() {
   const dialog = useRef<HTMLDialogElement>(null),
@@ -219,32 +191,33 @@ export function Header() {
               {!results.length && (
                 <p>找不到相符內容，請更換關鍵字或致電診所。</p>
               )}
-              {(q ? results : index.slice(5, 10)).map(([v, h]) => (
-                <Row key={v} title={v} url={h} />
+              {(q ? results : index.slice(6, 11)).map(([v, h]) => (
+                <Row key={v + h} title={v} url={h} />
               ))}
             </>
           ) : mode === "選單" ? (
-            (pagesPreview
-              ? nav
-              : [
-                  ...nav,
-                  ["ONDA PRO", "/onda"],
-                  ["醫美技術比較", "/compare"],
-                  ["常見問題", "/#faq"],
-                ]
-            ).map(([v, h]) => <Row key={v} title={v} url={h} />)
+            [...nav, ["常見問題", "/#faq"], ["聯絡診所", "/#contact"]].map(
+              ([v, h]) => <Row key={v + h} title={v} url={h} />,
+            )
           ) : (
             <>
-              <p>請致電診所，由櫃檯確認掛號方式與當日看診時段。</p>
+              <p>門診掛號與當日看診時段，請洽總機。</p>
               <a className="pill" href={call}>
                 <Phone size={18} />
-                {tel}
+                總機　{tel}
               </a>
               <p>
                 週一至週六　上午、下午、晚上
                 <br />
                 週日休診
               </p>
+              <a className="outline mt-3" href={beautyCall}>
+                醫美諮詢　{aesthetic}
+              </a>
+              <br />
+              <a className="source" href={city}>
+                電話來源 · 臺南觀光醫療網 ↗
+              </a>
               <Row title="查看一診候診進度 ↗" url={queue} />
               <Row title="看診時間與出發前清單" url="/visit#hours" />
             </>
@@ -270,64 +243,46 @@ export function Heading({ en, title }: { en: string; title: string }) {
     </div>
   );
 }
-const slides = pagesPreview
-  ? [
-      [
-        "臺南南區，",
-        "皮膚專科門診。",
-        "HSIAO DERMATOLOGY",
-        "門診時間",
-        "/visit",
-      ],
-      [
-        "看診之前，",
-        "做好就醫準備。",
-        "VISIT GUIDE",
-        "就醫準備",
-        "/visit#hours",
-      ],
-      ["認識我們，", "蕭嘉蓉醫師。", "DERMATOLOGY", "醫師介紹", "/doctor"],
-    ]
-  : [
-      [
-        "專業醫學，",
-        "成就自然之美。",
-        "HSIAO DERMATOLOGY",
-        "探索療程",
-        "/#needs",
-      ],
-      [
-        "日常保養，",
-        "從了解肌膚開始。",
-        "SKIN JOURNAL",
-        "閱讀專欄",
-        "/#journal",
-      ],
-      [
-        "肌膚照護，",
-        "從門診開始。",
-        "DERMATOLOGY CLINIC",
-        "門診資訊",
-        "/visit",
-      ],
-    ];
+const slides = [
+  [
+    "專業醫學，",
+    "成就自然之美。",
+    "HSIAO DERMATOLOGY",
+    "探索療程",
+    "/treatments",
+  ],
+  ["日常保養，", "從了解肌膚開始。", "SKIN JOURNAL", "閱讀專欄", "/#journal"],
+  ["認識我們，", "蕭嘉蓉醫師。", "DERMATOLOGY", "醫師介紹", "/doctor"],
+];
 export function Home({ variant }: { variant: string }) {
   const [i, set] = useState(variant === "b" ? 1 : variant === "c" ? 2 : 0);
   const [l, t, en, btn, url] = slides[i];
   return (
     <div className={"design " + variant}>
-      <section className={"hero slide" + i} aria-label="品牌焦點">
+      <section
+        className={
+          "hero slide" + i + (portrait && i !== 1 ? " with-photo" : "")
+        }
+        aria-label="品牌焦點"
+      >
         <div className="visual">
-          {["hero", "still", "hero"].map((s, j) => (
-            <img
-              key={j}
-              className={i === j ? "on" : ""}
-              fetchPriority={i === j ? "high" : "low"}
-              src={route("/" + s + ".webp")}
-              alt=""
-            />
-          ))}
+          {[portrait || "hero.webp", "still.webp", portrait || "hero.webp"].map(
+            (s, j) => (
+              <img
+                key={j}
+                className={i === j ? "on" : ""}
+                fetchPriority={i === j ? "high" : "low"}
+                src={route("/" + s)}
+                alt={portrait && j !== 1 ? "蕭嘉蓉醫師" : ""}
+              />
+            ),
+          )}
         </div>
+        {(!portrait || i === 1) && (
+          <small className="art-note">
+            {i === 1 ? "AI 靜物示意" : "AI 形象示意，非醫師本人"}
+          </small>
+        )}
         <div className="copy" aria-live="polite" key={i}>
           <div className="eyebrow">{en}</div>
           <h1>
@@ -372,15 +327,11 @@ export function Home({ variant }: { variant: string }) {
         <a
           className="scroll"
           href={
-            pagesPreview
-              ? variant === "c"
-                ? "#clinic"
+            variant === "c"
+              ? "#clinic"
+              : variant === "b"
+                ? "#journal"
                 : "#needs"
-              : variant === "a"
-                ? "#needs"
-                : variant === "b"
-                  ? "#journal"
-                  : "#clinic"
           }
         >
           SCROLL
@@ -388,10 +339,14 @@ export function Home({ variant }: { variant: string }) {
         </a>
       </section>
       {variant === "c" && <VisitIntro />}
-      {!pagesPreview && variant === "b" && <Journal />}
+      {variant === "b" && <Journal />}
       <Needs />
+      <section className="wrap menu-tech">
+        <Heading en="TREATMENTS" title="療程與設備" />
+        <Directory />
+      </section>
       {variant !== "c" && <VisitIntro />}
-      {!pagesPreview && variant !== "b" && <Journal />}
+      {variant !== "b" && <Journal />}
       <PhotoGuide />
       <Faq />
     </div>
@@ -503,6 +458,16 @@ function Needs() {
             }
           </p>
           <Row title="術前術後照片怎麼看？" url="#photo-guide" />
+          {tech
+            .filter((t) => t.need.includes(pick))
+            .map((t) => (
+              <Row key={t.slug} title={t.title} url={"/" + t.slug} />
+            ))}
+          {articles
+            .filter((a) => a.need.includes(pick))
+            .map((a) => (
+              <Row key={a.slug} title={a.title} url={"/" + a.slug} />
+            ))}
           <Row title="皮膚科門診" url="/visit" />
         </div>
       )}
@@ -525,50 +490,32 @@ export function Faq() {
     </section>
   );
 }
-export function Compare() {
-  const [ids, set] = useState([0, 1]);
+export function Directory() {
+  const [group, set] = useState("全部");
+  const filtered = tech.filter((t) => group === "全部" || t.group === group);
   return (
-    <>
-      <div className="flex gap-3 flex-wrap">
-        {tech.map(([v], j) => (
-          <button
-            className={ids.includes(j) ? "pill" : "outline"}
-            key={v}
-            aria-pressed={ids.includes(j)}
-            onClick={() =>
-              set(ids.includes(j) ? ids.filter((k) => k !== j) : [...ids, j])
-            }
-          >
-            {ids.includes(j) && <Check size={16} />}
+    <div className="directory">
+      <div role="group" className="categories" aria-label="依技術篩選">
+        {["全部", ...Array.from(new Set(tech.map((t) => t.group)))].map((v) => (
+          <button key={v} aria-pressed={v === group} onClick={() => set(v)}>
             {v}
           </button>
         ))}
       </div>
-      {ids.length < 2 && <p>請選擇至少兩種技術進行比較。</p>}
-      <div className="comparison">
-        {ids.map((j) => (
-          <div key={j}>
-            <h3>{tech[j][0]}</h3>
-            {["能量原理", "可以詢問醫師", "可能風險"].map((label, i) => (
-              <div key={label}>
-                <small>{label}</small>
-                <p>{tech[j][i + 1]}</p>
-              </div>
-            ))}
-            <a href={tech[j][4]}>原廠資料 ↗</a>
-          </div>
+      <div className="list" aria-live="polite">
+        {filtered.map((t) => (
+          <a key={t.slug} href={route("/" + t.slug)}>
+            <small>{t.group}</small>
+            {t.title}
+            <ArrowUpRight />
+          </a>
         ))}
       </div>
-      <p>
-        體態雕塑與臉部治療的適用範圍不同。實際風險、禁忌與恢復期須依器材、治療位置和個人狀況評估。若有電子植入物或正在用藥，請事先告知醫師。
+      <p className="guide-foot">
+        依診所公開介紹整理。實際提供項目、機型及費用請洽醫美專線{" "}
+        <a href={beautyCall}>{aesthetic}</a>。
       </p>
-      <a
-        className="source"
-        href="https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/non-invasive-body-contouring-technologies"
-      >
-        參考美國 FDA 非侵入式體態雕塑風險說明 ↗
-      </a>
-    </>
+    </div>
   );
 }
 export function Footer() {
@@ -587,7 +534,11 @@ export function Footer() {
           <h3>門診資訊</h3>
           <a href={call}>
             <Phone />
-            {tel}
+            門診總機　{tel}
+          </a>
+          <a href={beautyCall}>
+            <Phone />
+            醫美諮詢　{aesthetic}
           </a>
           <a href={map} target="_blank" rel="noreferrer">
             <MapPin />
@@ -616,13 +567,23 @@ export function Footer() {
           >
             診所 Facebook ↗
           </a>
+          <a className="source" href={ig} target="_blank" rel="noreferrer">
+            醫師個人 IG（未驗證）↗
+          </a>
+          <span className="line-state">LINE 官方帳號待確認</span>
+          <a className="source" href={city}>
+            電話來源 · 臺南觀光醫療網 ↗
+          </a>
           <a className="source" href={nhi}>
             資料來源／健保署開放資料
           </a>
         </div>
       </footer>
       <div className="credit">
-        形象圖為 AI 示意，非患者或醫師。衛教內容供參考，不能取代診療。
+        {portrait
+          ? "保養靜物為 AI 示意。"
+          : "形象與靜物為 AI 示意，非患者或醫師。"}
+        衛教內容供參考，不能取代診療。
       </div>
       <div className="dock mobile">
         <a href={route("/#contact")}>
@@ -641,7 +602,12 @@ export function Footer() {
 function VisitIntro() {
   return (
     <section id="clinic" className="feature">
-      <img loading="lazy" src={route("/still.webp")} alt="保養靜物示意" />
+      <img
+        loading="lazy"
+        src={route(portrait ? "/" + portrait : "/still.webp")}
+        alt={portrait ? "蕭嘉蓉醫師" : "AI 保養靜物示意"}
+        className={portrait ? "doctor-image" : ""}
+      />
       <div>
         <Heading en="DERMATOLOGY" title="皮膚科門診" />
         <p>
@@ -649,7 +615,7 @@ function VisitIntro() {
         </p>
         <Row title="看診時間與就醫準備" url="/visit" />
         <Row title="查看一診候診進度" url={queue} />
-        <Row title="醫療設備｜ONDA PRO" url="/onda" />
+        <Row title="瀏覽療程與設備" url="/treatments" />
         <Row title="認識蕭嘉蓉醫師" url="/doctor" />
       </div>
     </section>
@@ -667,10 +633,6 @@ function Journal() {
             <ArrowUpRight />
           </a>
         ))}
-        <a href={route("/compare")}>
-          <small>技術比較</small>電波、音波與微波有什麼不同？
-          <ArrowUpRight />
-        </a>
       </div>
     </section>
   );

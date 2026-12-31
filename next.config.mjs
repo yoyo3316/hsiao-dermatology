@@ -1,5 +1,12 @@
+import { existsSync } from "node:fs";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
 export default {
+  env: {
+    NEXT_PUBLIC_PORTRAIT:
+      ["doctor.jpg", "doctor.png", "doctor.webp"].find((f) =>
+        existsSync("public/" + f),
+      ) || "",
+  },
   ...(basePath
     ? {
         output: "export",

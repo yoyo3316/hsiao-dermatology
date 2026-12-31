@@ -1,7 +1,7 @@
 import "@fontsource/noto-serif-tc/400.css";
 import "./style.css";
 import { Header, Footer } from "./ui";
-import { origin, pagesPreview, name, full, address } from "./data";
+import { origin, portrait, pagesPreview, name, full, address } from "./data";
 export const metadata = {
   metadataBase: new URL(origin),
   title: {
@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: {
     title: name,
     locale: "zh_TW",
-    images: ["/hero.webp"],
+    images: ["/" + (portrait || "hero.webp")],
     description: "臺南市南區皮膚科門診與肌膚衛教",
   },
 };
