@@ -336,36 +336,74 @@ h3 {
 }
 .needs {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
 }
 .needs button {
+  position: relative;
   display: grid;
   justify-items: center;
-  gap: 18px;
-  font-size: clamp(15px, 1.2vw, 21px);
-  position: relative;
+  align-content: center;
+  gap: 12px;
+  font-size: clamp(15px, 1.2vw, 20px);
+  padding: 26px 0 17px;
+  background: #fffdf9;
+  border: 1px solid #d8c8b3;
+  border-radius: 14px;
+  box-shadow: 0 3px 9px #694b2910;
 }
-.needs button + button:before {
-  content: "";
-  height: 72%;
-  width: 1px;
-  background: var(--line);
+.needs button > svg {
+  width: 70px;
+  color: #906d47;
+}
+.expand-mark {
   position: absolute;
-  left: 0;
-  top: 15%;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f3eade;
+  color: #79532e;
 }
-.needs svg {
-  width: 76px;
-  color: #a58259;
-  transition: transform 0.35s;
-  stroke-width: 1.15;
+.needs button:hover,
+.needs button:focus-visible {
+  border-color: #966b3c;
 }
-.needs button:hover svg,
-.needs button[aria-expanded="true"] svg {
-  transform: translateY(-6px);
+.needs button:active {
+  transform: scale(0.97);
 }
 .needs button[aria-expanded="true"] {
-  color: #926c43;
+  background: #f4e8d8;
+  color: #604322;
+  border-color: #8e663b;
+  box-shadow: inset 0 0 0 1px #8e663b;
+}
+.needs button[aria-expanded="true"] .expand-mark {
+  background: #815d38;
+  color: white;
+}
+.needs button[aria-expanded="true"] .expand-mark svg {
+  transform: rotate(45deg);
+}
+.site-info {
+  margin: 0 auto 10px;
+  max-width: 660px;
+}
+.site-info summary {
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  border: 0;
+  font-size: 13px;
+}
+.site-info a {
+  text-decoration: underline;
+}
+.site-info p {
+  margin: 6px 0;
 }
 .selection {
   background: #f3eee6;
@@ -638,11 +676,7 @@ article h3 {
     gap: 12px;
   }
   .needs {
-    grid-template-columns: repeat(3, 1fr);
-    row-gap: 38px;
-  }
-  .needs button:nth-child(4):before {
-    display: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   footer {
     flex-wrap: wrap;
@@ -752,12 +786,29 @@ article h3 {
     font-size: 26px;
   }
   .needs button {
-    font-size: 14px;
-    gap: 12px;
+    font-size: clamp(12px, 3.65vw, 16px);
+    letter-spacing: 0.015em;
+    padding: 22px 0 11px;
+    gap: 6px;
+  }
+  .needs button > svg {
+    width: 48px;
+  }
+  .expand-mark {
+    width: 19px;
+    height: 19px;
+    top: 5px;
+    right: 5px;
+  }
+  #needs .guide-note {
+    max-width: none;
+    margin-bottom: 22px;
+    font-size: clamp(13px, 3.5vw, 15px);
     letter-spacing: 0.025em;
   }
-  .needs svg {
-    width: 56px;
+  .selection {
+    margin-top: 16px;
+    padding: 20px 5%;
   }
   .feature {
     display: block;

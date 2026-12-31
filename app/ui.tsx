@@ -416,6 +416,13 @@ function PhotoGuide() {
 }
 function Needs() {
   const [pick, set] = useState(-1);
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (pick < 0 || !panel.current) return;
+    const top = panel.current.getBoundingClientRect().top;
+    const target = Math.max(100, window.innerHeight - 320);
+    if (top > target) window.scrollBy({ top: top - target });
+  }, [pick]);
   useEffect(() => {
     let n = new URLSearchParams(location.search).get("need");
     if (n && /^[0-5]$/.test(n)) set(+n);
@@ -423,21 +430,30 @@ function Needs() {
   return (
     <section id="needs" className="wrap">
       <Heading en="SKIN CONCERNS" title="依肌膚需求探索" />
-      <p className="guide-note">選擇在意的膚況，探索相關療程與衛教文章。</p>
+      <p className="guide-note">點選下方圖示，展開相關療程與衛教文章</p>
       <div className="needs">
         {concerns.map((v, j) => (
           <button
             key={v}
             aria-expanded={pick === j}
+            aria-controls={pick === j ? "concern-results" : undefined}
             onClick={() => set(j === pick ? -1 : j)}
           >
             <Face id={j} />
+            <span className="expand-mark" aria-hidden="true">
+              <Plus size={15} />
+            </span>
             {v}
           </button>
         ))}
       </div>
       {pick >= 0 && (
-        <div aria-live="polite" className="selection">
+        <div
+          ref={panel}
+          id="concern-results"
+          aria-live="polite"
+          className="selection"
+        >
           <h3>{concerns[pick]}</h3>
           <p>
             {
@@ -577,12 +593,32 @@ export function Footer() {
           >
             診所 Facebook ↗
           </a>
-          <a className="source" href={nhi} target="_blank" rel="noreferrer">
-            健保署開放資料
-          </a>
         </div>
       </footer>
       <div className="credit">
+        <details className="site-info">
+          <summary>
+            網站資訊 <Plus size={14} />
+          </summary>
+          <p>
+            衛生福利部中央健康保險署（2026）
+            <a href={nhi} target="_blank" rel="noreferrer">
+              健保特約醫事機構－診所
+            </a>
+            。
+          </p>
+          <p>
+            此開放資料依
+            <a
+              href="https://data.gov.tw/license"
+              target="_blank"
+              rel="noreferrer"
+            >
+              政府資料開放授權條款第 1 版
+            </a>
+            進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+          </p>
+        </details>
         {portrait
           ? "保養靜物為 AI 示意。"
           : "形象與靜物為 AI 示意，非患者或醫師。"}

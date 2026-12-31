@@ -91,9 +91,21 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                 assert page.locator("#hours tbody tr").count()==3
                 assert page.locator("#hours a[href*=mainpi]").count()==1
             if not route:
+                assert not page.locator("footer a[href*=data]").count()
+                page.locator(".site-info summary").click()
+                assert page.locator(".site-info a").first.is_visible()
+                page.locator(".site-info summary").click()
+                page.evaluate("document.querySelector('#needs').scrollIntoView({behavior:'instant'})")
+                page.screenshot(path=f"qa/needs-{w}.jpg",quality=88)
                 for i in range(6):
-                    page.locator(".needs button").nth(i).click()
+                    btn=page.locator(".needs button").nth(i)
+                    btn.click()
+                    assert btn.get_attribute("aria-expanded")=="true"
+                    assert page.locator(".needs button[aria-expanded=true]").count()==1
                     assert page.locator(".selection h3").inner_text()==page.locator(".needs button").nth(i).inner_text()
+                btn.click()
+                assert not page.locator(".selection").count()
+                btn.click()
                 page.locator(".selection a").first.click()
                 page.wait_for_url("**/#photo-guide")
                 for i in (1,2,0):
