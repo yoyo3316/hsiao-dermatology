@@ -90,7 +90,7 @@ export default async function Page({ params }: Props) {
             ))}
             <p className="reference">
               延伸閱讀　
-              <a className="source" href={a.src}>
+              <a className="source" href={a.src} target="_blank" rel="noreferrer">
                 {a.by} ↗
               </a>
               <br />
@@ -133,7 +133,7 @@ export default async function Page({ params }: Props) {
               與原廠認證狀態待確認。
               <br />
               資料參考　
-              <a className="source" href={t.url}>
+              <a className="source" href={t.url} target="_blank" rel="noreferrer">
                 {t.source} ↗
               </a>
             </div>
@@ -151,21 +151,27 @@ export default async function Page({ params }: Props) {
               提供健保皮膚科門診。可先記下症狀第一次出現的日期、發生部位與近期使用的藥物，方便看診時討論。
             </p>
             <VisitTools />
-            <a href={beautyCall} className="outline mb-3">
-              醫美諮詢　{aesthetic}
-            </a>
-            　
-            <a className="source" href={city}>
-              電話來源／臺南觀光醫療網 ↗
-            </a>
-            <br />
-            <a href="tel:+88662645955" className="pill">
-              電話洽詢　{tel}
-            </a>
-            　
-            <a className="source" href={nhi}>
-              健保署資料 ↗
-            </a>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
+              <a href={beautyCall} className="outline">
+                醫美諮詢　{aesthetic}
+              </a>
+              <a
+                className="source"
+                href={city}
+                target="_blank"
+                rel="noreferrer"
+              >
+                電話來源／臺南觀光醫療網 ↗
+              </a>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href="tel:+88662645955" className="pill">
+                電話洽詢　{tel}
+              </a>
+              <a className="source" href={nhi} target="_blank" rel="noreferrer">
+                健保署資料 ↗
+              </a>
+            </div>
           </>
         )}
         {slug === "doctor" && (
@@ -180,7 +186,12 @@ export default async function Page({ params }: Props) {
               )}
               <div>
                 <p>{full}　／　臺南市南區</p>
-                <a className="source" href={ig}>
+                <a
+                  className="source"
+                  href={ig}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   醫師個人 Instagram · @chia_jung0628（未驗證）↗
                 </a>
                 <h3>皮膚科專科醫師</h3>
@@ -188,6 +199,8 @@ export default async function Page({ params }: Props) {
                 <a
                   className="source"
                   href="https://www.derma.org.tw/resources/content.php?id=77"
+                  target="_blank"
+                  rel="noreferrer"
                 >
                   臺灣皮膚科醫學會甄審名單 ↗
                 </a>

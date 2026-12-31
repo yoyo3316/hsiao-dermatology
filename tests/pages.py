@@ -19,7 +19,8 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
     server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=temp))
     Thread(target=server.serve_forever,daemon=True).start()
     base=f"http://127.0.0.1:{server.server_port}/{project}/"
-    b=p.chromium.launch(executable_path="/usr/bin/chromium",args=["--no-sandbox"])
+    chrome = "/usr/bin/chromium"
+    b=p.chromium.launch(**({"executable_path":chrome} if Path(chrome).exists() else {}),args=["--no-sandbox"])
     errors=[]
     page=b.new_page()
     page.on("pageerror",lambda e:errors.append(str(e)))
@@ -102,19 +103,24 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                     assert step.get_attribute("aria-pressed")=="true"
                 page.goto(base,wait_until="networkidle")
                 page.locator(".actions button").click()
-                assert "mainpi" in page.locator("dialog a.row").first.get_attribute("href")
+                queue_row=page.locator("dialog a.row").first
+                assert "mainpi" in queue_row.get_attribute("href")
+                assert queue_row.get_attribute("target")=="_blank"
                 page.keyboard.press("Escape")
                 page.get_by_role("button",name="搜尋",exact=True).click()
                 page.locator("dialog input").fill("ONDA")
                 page.locator("dialog a").first.click()
                 page.wait_for_url("**/onda/",timeout=3000)
-    page.set_viewport_size({"width":320,"height":640})
-    page.goto(base,wait_until="load")
-    page.evaluate("document.fonts.ready")
-    for link in page.locator(".dock a").all():
-        assert link.evaluate("a => a.scrollWidth <= a.clientWidth && a.offsetHeight === 55")
-    page.locator(".dock a").first.click()
-    page.wait_for_url(base+"#contact")
+    for mw, mh in ((320,640),(430,932)):
+        page.set_viewport_size({"width":mw,"height":mh})
+        page.goto(base+"treatments/",wait_until="load")
+        page.evaluate("document.fonts.ready")
+        for link in page.locator(".dock a").all():
+            assert link.evaluate("a => a.scrollWidth <= a.clientWidth && a.offsetHeight === 55")
+        page.locator(".dock a").first.click()
+        page.wait_for_url(base+"#contact")
+        page.go_back(wait_until="load")
+        assert page.url.endswith("/treatments/"), page.url
     assert not errors,errors
     server.shutdown()
     print("Pages paths, privacy and interactive checks passed.")

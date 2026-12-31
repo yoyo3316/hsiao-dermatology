@@ -907,6 +907,15 @@ article h3 {
   .inside {
     padding: 30px 22px;
   }
+  .inside .pill,
+  .inside .outline {
+    padding: 0 18px;
+    white-space: nowrap;
+  }
+  .inside .source {
+    display: inline-block;
+    margin-top: 10px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {

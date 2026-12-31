@@ -217,10 +217,15 @@ export function Header() {
                 醫美諮詢　{aesthetic}
               </a>
               <br />
-              <a className="source" href={city}>
+              <a
+                className="source"
+                href={city}
+                target="_blank"
+                rel="noreferrer"
+              >
                 電話來源 · 臺南觀光醫療網 ↗
               </a>
-              <Row title="查看一診候診進度 ↗" url={queue} />
+              <Row title="查看一診候診進度" url={queue} />
               <Row title="看診時間與出發前清單" url="/visit#hours" />
             </>
           )}
@@ -230,8 +235,13 @@ export function Header() {
   );
 }
 export function Row({ title, url }: { title: string; url: string }) {
+  const external = /^https?:\/\//.test(url);
   return (
-    <a className="row" href={route(url)}>
+    <a
+      className="row"
+      href={route(url)}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+    >
       {title}
       <ArrowUpRight size={19} />
     </a>
@@ -598,10 +608,10 @@ export function Footer() {
             醫師個人 IG（未驗證）↗
           </a>
           <span className="line-state">LINE 官方帳號待確認</span>
-          <a className="source" href={city}>
+          <a className="source" href={city} target="_blank" rel="noreferrer">
             電話來源 · 臺南觀光醫療網 ↗
           </a>
-          <a className="source" href={nhi}>
+          <a className="source" href={nhi} target="_blank" rel="noreferrer">
             資料來源／健保署開放資料
           </a>
         </div>
