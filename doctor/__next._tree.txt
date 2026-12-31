@@ -1,0 +1,5 @@
+:HL["/hsiao-dermatology/_next/static/css/0e2a9703986a035c.css","style"]
+:HL["/hsiao-dermatology/_next/static/css/9fcd33092c754caa.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"slug","t":"d","k":"doctor","s":["_not-found","_global-error","icon.svg","robots.txt","sitemap.xml"]},"h":96,"c":"$Q2"}]]
+0:{"b":"nz0lfNWS_Ox6hWwRaBdGn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
