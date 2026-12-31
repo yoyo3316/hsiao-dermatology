@@ -10,7 +10,6 @@ const hours = [
 ];
 export function VisitTools() {
   const [status, set] = useState("");
-  const [items, mark] = useState<string[]>([]);
   return (
     <section id="hours" className="timetable">
       <h3>一診看診時段</h3>
@@ -33,10 +32,7 @@ export function VisitTools() {
           ))}
         </tbody>
       </table>
-      <p>
-        預約最後報到時間與現場掛號截止時間不同。當日名額及叫號請以現場為準，有疑問請致電
-        06-2645955 轉 10。
-      </p>
+      <p>現場掛號截止時間與預約報到時間不同。掛號請洽 06-264-5955 轉 10。</p>
       <a className="pill" href={queue} target="_blank" rel="noreferrer">
         查看一診候診進度 <ArrowUpRight size={17} />
       </a>
@@ -63,30 +59,6 @@ export function VisitTools() {
         </button>
       </div>
       <div role="status">{status}</div>
-      <h3>出發前清單</h3>
-      <p>勾選紀錄只留在本頁，離開後不會儲存。</p>
-      {[
-        "確認當天門診與掛號方式",
-        "帶好健保卡",
-        "整理目前使用的藥物及希望詢問的問題",
-      ].map((v) => (
-        <label key={v}>
-          <input
-            type="checkbox"
-            checked={items.includes(v)}
-            onChange={(e) =>
-              mark(
-                e.target.checked ? [...items, v] : items.filter((a) => a !== v),
-              )
-            }
-          />
-          {v}
-        </label>
-      ))}
-      <div className="mt-4 mb-8 flex justify-between">
-        <span aria-live="polite">已準備 {items.length} / 3</span>
-        <button onClick={() => mark([])}>清除勾選</button>
-      </div>
     </section>
   );
 }

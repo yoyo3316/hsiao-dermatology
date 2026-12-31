@@ -28,14 +28,14 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
     for w in (390,1366):
         page.set_viewport_size({"width":w,"height":860})
         routes=[""]+[f.parent.name+"/" for f in root.glob("*/index.html") if f.parent.name not in ("404","_not-found")]
-        assert len(routes)==19,routes
+        assert len(routes)==17 and not {"b/","c/"}.intersection(routes),routes
         for route in routes:
             page.goto(base+route,wait_until="load")
             page.evaluate("document.fonts.ready")
             page.wait_for_timeout(160)
             assert page.locator('footer [href="tel:+88662634948"]').count()
             assert page.locator('footer [href="tel:+88662645955"]').count()
-            assert page.locator('footer a[href*="instagram.com/chia_jung0628"]').count()
+            assert not any(t in page.content() for t in ("電話來源","出發前清單","就診準備清單","LINE 官方帳號待確認","臺南觀光醫療網"))
             actions=page.locator(".dock" if w==390 else ".contact-actions")
             if w==390:
                 info, queue, phone=actions.locator("a").all()
@@ -57,7 +57,7 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
             if not route and w==1366:
                 page.locator("footer").screenshot(path="qa/footer-1366.jpg",quality=85)
                 page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-            if route in ("","treatments/","cases/","consultation/","doctor/","b/","c/"):
+            if route in ("","treatments/","cases/","consultation/","doctor/","visit/"):
                 page.wait_for_timeout(660)
                 Path("qa").mkdir(exist_ok=True)
                 page.screenshot(path="qa/"+(route.strip("/") or "home")+"-"+str(w)+".jpg",quality=85)
@@ -87,10 +87,9 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                     assert url.startswith(base), url
                     assert (root / url[len(base):].split("#")[0] / "index.html").exists(),url
             if route=="visit/":
-                page.locator("input[type=checkbox]").first.check()
-                page.get_by_text("已準備 1 / 3").wait_for(timeout=2000)
-                page.get_by_text("清除勾選").click()
-                assert not page.locator("input[type=checkbox]").first.is_checked()
+                assert page.locator("input[type=checkbox]").count()==0
+                assert page.locator("#hours tbody tr").count()==3
+                assert page.locator("#hours a[href*=mainpi]").count()==1
             if not route:
                 for i in range(6):
                     page.locator(".needs button").nth(i).click()
@@ -103,6 +102,9 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                     assert step.get_attribute("aria-pressed")=="true"
                 page.goto(base,wait_until="networkidle")
                 page.locator(".actions button").click()
+                assert "電話來源" not in page.locator("dialog").inner_text()
+                assert "清單" not in page.locator("dialog").inner_text()
+                page.screenshot(path=f"qa/phone-{w}.jpg",quality=85)
                 queue_row=page.locator("dialog a.row").first
                 assert "mainpi" in queue_row.get_attribute("href")
                 assert queue_row.get_attribute("target")=="_blank"
@@ -119,7 +121,10 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
             assert link.evaluate("a => a.scrollWidth <= a.clientWidth && a.offsetHeight === 55")
         page.locator(".dock a").first.click()
         page.wait_for_url(base+"#contact")
+        page.wait_for_load_state("networkidle")
+        page.locator("footer#contact").wait_for(state="visible")
         page.go_back(wait_until="load")
+        page.wait_for_url(base+"treatments/",timeout=5000)
         assert page.url.endswith("/treatments/"), page.url
     assert not errors,errors
     server.shutdown()

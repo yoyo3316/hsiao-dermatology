@@ -22,8 +22,6 @@ import {
   route,
   aesthetic,
   beautyCall,
-  ig,
-  city,
   landscape,
   portrait,
   full,
@@ -66,7 +64,7 @@ const index = [
   ["蕭嘉蓉醫師", "/doctor"],
   ["一診候診進度", queue, "叫號 排隊"],
   ["門診時間與交通", "/visit#hours", "掛號 地圖 地址 台南"],
-  ["聯絡診所", "/#contact", "電話 醫美專線 Facebook IG LINE"],
+  ["聯絡診所", "/#contact", "電話 醫美專線 Facebook"],
   ["常見問題", "/#faq"],
   ["如何閱讀術前術後照片", "/#photo-guide", "案例 對照"],
 ];
@@ -216,17 +214,8 @@ export function Header() {
               <a className="outline mt-3" href={beautyCall}>
                 醫美諮詢　{aesthetic}
               </a>
-              <br />
-              <a
-                className="source"
-                href={city}
-                target="_blank"
-                rel="noreferrer"
-              >
-                電話來源 · 臺南觀光醫療網 ↗
-              </a>
               <Row title="查看一診候診進度" url={queue} />
-              <Row title="看診時間與出發前清單" url="/visit#hours" />
+              <Row title="門診時間與交通" url="/visit#hours" />
             </>
           )}
         </div>
@@ -266,11 +255,11 @@ const slides = [
   ["日常保養，", "從了解肌膚開始。", "SKIN JOURNAL", "閱讀專欄", "/#journal"],
   ["認識我們，", "蕭嘉蓉醫師。", "DERMATOLOGY", "醫師介紹", "/doctor"],
 ];
-export function Home({ variant }: { variant: string }) {
-  const [i, set] = useState(variant === "b" ? 1 : variant === "c" ? 2 : 0);
+export function Home() {
+  const [i, set] = useState(0);
   const [l, t, en, btn, url] = slides[i];
   return (
-    <div className={"design " + variant}>
+    <div className="design a">
       <section
         className={
           "hero slide" + i + (portrait && i !== 1 ? " with-photo" : "")
@@ -345,29 +334,18 @@ export function Home({ variant }: { variant: string }) {
           </div>
           03
         </div>
-        <a
-          className="scroll"
-          href={
-            variant === "c"
-              ? "#clinic"
-              : variant === "b"
-                ? "#journal"
-                : "#needs"
-          }
-        >
+        <a className="scroll" href="#needs">
           SCROLL
           <ChevronDown size={17} />
         </a>
       </section>
-      {variant === "c" && <VisitIntro photo="" />}
-      {variant === "b" && <Journal />}
       <Needs />
       <section className="wrap menu-tech">
         <Heading en="TREATMENTS" title="療程與設備" />
         <Directory />
       </section>
-      {variant !== "c" && <VisitIntro />}
-      {variant !== "b" && <Journal />}
+      <VisitIntro />
+      <Journal />
       <PhotoGuide />
       <Faq />
     </div>
@@ -431,9 +409,6 @@ function PhotoGuide() {
         <div className="guide-text" aria-live="polite">
           <h3>{steps[step][1]}</h3>
           <p>{steps[step][2]}</p>
-          <a className="source" href={route("/visit#hours")}>
-            查看就診準備清單 ↗
-          </a>
         </div>
       </div>
     </section>
@@ -448,9 +423,7 @@ function Needs() {
   return (
     <section id="needs" className="wrap">
       <Heading en="SKIN CONCERNS" title="依肌膚需求探索" />
-      <p className="guide-note">
-        選擇在意的部位或膚況，查看看診前可以準備的資訊。
-      </p>
+      <p className="guide-note">選擇在意的膚況，探索相關療程與衛教文章。</p>
       <div className="needs">
         {concerns.map((v, j) => (
           <button
@@ -589,7 +562,7 @@ export function Footer() {
             <Clock3 />
             週一至週六　上午、下午、晚上
             <br />
-            週日休診，實際掛號時間請來電確認。
+            週日休診
           </p>
         </div>
         <div>
@@ -604,15 +577,8 @@ export function Footer() {
           >
             診所 Facebook ↗
           </a>
-          <a className="source" href={ig} target="_blank" rel="noreferrer">
-            醫師個人 IG（未驗證）↗
-          </a>
-          <span className="line-state">LINE 官方帳號待確認</span>
-          <a className="source" href={city} target="_blank" rel="noreferrer">
-            電話來源 · 臺南觀光醫療網 ↗
-          </a>
           <a className="source" href={nhi} target="_blank" rel="noreferrer">
-            資料來源／健保署開放資料
+            健保署開放資料
           </a>
         </div>
       </footer>
@@ -645,9 +611,9 @@ function VisitIntro({ photo = portrait }: { photo?: string }) {
       <div>
         <Heading en="DERMATOLOGY" title="皮膚科門診" />
         <p>
-          看診前，可以先記下肌膚變化的時間、部位，以及最近使用過的藥物和保養品。從這些日常細節開始，和醫師一起釐清最在意的問題。
+          診所位於臺南市南區健康路一段，週一至週六提供上午、下午及晚間門診。
         </p>
-        <Row title="看診時間與就醫準備" url="/visit" />
+        <Row title="門診時間與交通" url="/visit" />
         <Row title="查看一診候診進度" url={queue} />
         <Row title="瀏覽療程與設備" url="/treatments" />
         <Row title="認識蕭嘉蓉醫師" url="/doctor" />

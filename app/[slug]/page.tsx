@@ -1,5 +1,5 @@
 import { VisitTools } from "../visit-tools";
-import { Home, Row, Faq, Directory } from "../ui";
+import { Row, Faq, Directory } from "../ui";
 import {
   articles,
   route,
@@ -8,12 +8,9 @@ import {
   tech,
   landscape,
   portrait,
-  ig,
-  city,
   full,
   tel,
   address,
-  nhi,
   map,
   name,
 } from "../data";
@@ -24,8 +21,6 @@ const pages: Record<string, string> = {
   doctor: "蕭嘉蓉醫師",
   treatments: "療程與設備",
   cases: "療程案例",
-  b: "日光靜物",
-  c: "墨綠肖像",
 };
 export function generateStaticParams() {
   return [
@@ -43,7 +38,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     title,
     description,
-    alternates: { canonical: ["b", "c"].includes(slug) ? "/" : "/" + slug },
+    alternates: { canonical: "/" + slug },
     openGraph: {
       title,
       description,
@@ -57,7 +52,6 @@ export default async function Page({ params }: Props) {
   const { slug } = await params,
     t = tech.find((i) => i.slug === slug),
     a = articles.find((i) => i.slug === slug);
-  if (["b", "c"].includes(slug)) return <Home variant={slug} />;
   if (!t && !a && !Object.hasOwn(pages, slug)) notFound();
   return (
     <>
@@ -90,7 +84,12 @@ export default async function Page({ params }: Props) {
             ))}
             <p className="reference">
               延伸閱讀　
-              <a className="source" href={a.src} target="_blank" rel="noreferrer">
+              <a
+                className="source"
+                href={a.src}
+                target="_blank"
+                rel="noreferrer"
+              >
                 {a.by} ↗
               </a>
               <br />
@@ -110,9 +109,7 @@ export default async function Page({ params }: Props) {
         {slug === "cases" && (
           <section className="case-note">
             <h3>案例整理中</h3>
-            <p>
-              目前沒有完成授權及審查、可供公開的案例。若想了解個人膚況與療程選擇，歡迎先洽醫美諮詢專線。
-            </p>
+            <p>想了解個人膚況與療程選擇，歡迎洽詢醫美專線。</p>
             <a className="pill" href={beautyCall}>
               醫美諮詢　{aesthetic}
             </a>
@@ -133,7 +130,12 @@ export default async function Page({ params }: Props) {
               與原廠認證狀態待確認。
               <br />
               資料參考　
-              <a className="source" href={t.url} target="_blank" rel="noreferrer">
+              <a
+                className="source"
+                href={t.url}
+                target="_blank"
+                rel="noreferrer"
+              >
                 {t.source} ↗
               </a>
             </div>
@@ -146,30 +148,13 @@ export default async function Page({ params }: Props) {
         )}
         {slug === "visit" && (
           <>
-            <p>
-              {full}
-              提供健保皮膚科門診。可先記下症狀第一次出現的日期、發生部位與近期使用的藥物，方便看診時討論。
-            </p>
             <VisitTools />
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
               <a href={beautyCall} className="outline">
                 醫美諮詢　{aesthetic}
               </a>
-              <a
-                className="source"
-                href={city}
-                target="_blank"
-                rel="noreferrer"
-              >
-                電話來源／臺南觀光醫療網 ↗
-              </a>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <a href="tel:+88662645955" className="pill">
                 電話洽詢　{tel}
-              </a>
-              <a className="source" href={nhi} target="_blank" rel="noreferrer">
-                健保署資料 ↗
               </a>
             </div>
           </>
@@ -186,14 +171,6 @@ export default async function Page({ params }: Props) {
               )}
               <div>
                 <p>{full}　／　臺南市南區</p>
-                <a
-                  className="source"
-                  href={ig}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  醫師個人 Instagram · @chia_jung0628（未驗證）↗
-                </a>
                 <h3>皮膚科專科醫師</h3>
                 <p>蕭嘉蓉醫師於民國 90 年（2001 年）通過皮膚科專科醫師甄審。</p>
                 <a

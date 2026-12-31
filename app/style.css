@@ -584,55 +584,6 @@ article h3 {
   font-size: 15px;
   margin-top: 8px;
 }
-.b .hero {
-  background: #f3eee5;
-  padding-left: 7%;
-}
-.b .visual {
-  left: 51%;
-  width: 49%;
-  inset-block: 6%;
-  height: 88%;
-}
-.b .visual img {
-  object-position: 75% center;
-}
-.b h1 {
-  font-size: 3.65vw;
-}
-.b .slider {
-  left: 7%;
-}
-.c .hero {
-  background: #273e36;
-  color: white;
-}
-.c .visual {
-  left: 54%;
-  top: 8%;
-  width: 36%;
-  height: 92%;
-  border-radius: 50% 50% 0 0;
-  overflow: hidden;
-}
-.c .visual img {
-  object-position: 70%;
-}
-.c :is(.copy h1, .copy .eyebrow, .outline, .slider, .slider span, .scroll) {
-  color: #faf4eb;
-}
-.c .hero button {
-  border-color: #fffa;
-}
-.c .hero button:hover {
-  background: #68533a;
-}
-.c .slider div button:after {
-  background: #fff8;
-}
-.c .slider div button[aria-pressed="true"]:after {
-  background: white;
-}
 @media (max-width: 1100px) {
   header {
     padding: 0 4%;
@@ -686,9 +637,6 @@ article h3 {
   .actions {
     gap: 12px;
   }
-  .b .copy h1 {
-    font-size: 4vw;
-  }
   .needs {
     grid-template-columns: repeat(3, 1fr);
     row-gap: 38px;
@@ -729,25 +677,19 @@ article h3 {
   .tools .pill {
     display: none;
   }
-  .hero,
-  .b .hero,
-  .c .hero {
+  .hero {
     height: clamp(570px, 142vw, 735px);
     align-items: flex-end;
     padding: 0 7% 95px;
   }
-  .visual,
-  .b .visual,
-  .c .visual {
+  .visual {
     width: 100%;
     left: 0;
     top: 0;
     height: 100%;
     border-radius: 0;
   }
-  .visual img,
-  .b .visual img,
-  .c .visual img {
+  .visual img {
     height: 73%;
     object-position: 72% center;
   }
@@ -760,14 +702,7 @@ article h3 {
       #f6ebdc00 61%
     );
   }
-  .c .visual:after {
-    background: linear-gradient(0deg, #273e36 28%, #273e3600 63%);
-  }
-  .b .visual:after {
-    background: linear-gradient(0deg, #f3eee5 28%, #f3eee500 65%);
-  }
-  .copy h1,
-  .b .copy h1 {
+  .copy h1 {
     font-size: clamp(32px, 8.4vw, 49px);
     margin: 12px 0 22px;
     line-height: 1.42;
@@ -928,31 +863,6 @@ article h3 {
     transition: none !important;
   }
 }
-.b .scroll {
-  left: 46%;
-}
-.b #journal {
-  padding-top: 64px;
-  padding-bottom: 30px;
-}
-.c .feature {
-  background: #f2f1e9;
-}
-.c .feature img {
-  filter: saturate(0.5);
-}
-.c .feature > div {
-  order: -1;
-}
-.c .pill {
-  background: #546e61;
-}
-.c .pill:hover {
-  background: #33483e;
-}
-.c .slider div button:hover {
-  background: transparent;
-}
 .copy .eyebrow {
   color: #755536;
 }
@@ -969,22 +879,10 @@ header .pill:hover {
   .copy .eyebrow {
     color: #604525;
   }
-  .b .visual img {
-    object-position: 78%;
-  }
-  .b .hero {
-    background: #f3eee5;
-  }
 }
 @media (min-width: 701px) and (max-width: 990px) {
   .visual img {
     object-position: 44% center;
-  }
-  .c .copy h1 {
-    font-size: 4.4vw;
-  }
-  .c .visual {
-    width: 43%;
   }
 }
 .timetable table {
@@ -1003,24 +901,6 @@ header .pill:hover {
 }
 .timetable thead {
   background: #efe7dc;
-}
-.timetable label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
-}
-.timetable input {
-  width: 19px;
-  height: 19px;
-  accent-color: #8b6e49;
-  flex-shrink: 0;
-}
-.timetable label:has(:checked) {
-  color: #796c5f;
-  text-decoration: line-through;
 }
 .timetable [role="status"] {
   margin-top: 12px;
@@ -1163,11 +1043,7 @@ article .reference {
 .case-note h3 {
   margin-top: 0;
 }
-.line-state {
-  display: block;
-  margin-top: 20px;
-  font-size: 14px;
-}
+
 .portrait {
   width: min(100%, 420px);
   margin: 0 auto 28px;
@@ -1243,9 +1119,6 @@ article .reference {
   .a .hero.with-photo .visual:after {
     background: linear-gradient(90deg, #f5f2ec 0%, transparent 29%);
   }
-  .c .hero.with-photo .visual {
-    border-radius: 45% 45% 0 0/27% 27% 0 0;
-  }
 }
 @media (max-width: 700px) {
   .hero.with-photo .visual:after {
@@ -1256,19 +1129,8 @@ article .reference {
       #f6ebdc00 59%
     );
   }
-  .c .hero.with-photo .visual:after {
-    background: linear-gradient(
-      0deg,
-      #273e36 28%,
-      #273e36f5 44%,
-      #273e3600 59%
-    );
-  }
 }
 
-.c .feature .doctor-image {
-  filter: none;
-}
 @media (max-width: 850px) {
   .scroll {
     display: none;

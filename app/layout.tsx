@@ -28,7 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         {pagesPreview && (
           <div className="text-center bg-[#ede5da] py-1 text-xs tracking-widest">
-            網站設計預覽　｜　門診異動請以診所公告為準
+            網站預覽
           </div>
         )}
         <Header />
