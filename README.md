@@ -19,4 +19,4 @@
 
 ## 開發與驗收
 
-Node 24，npm ci，npm run dev。npm run pages 產生 .pages-build。執行 python tests/pages.py 需 Python Playwright 和 /usr/bin/chromium。測試涵蓋 19 個路徑、桌機與手機互動、資料排除及[截圖](qa/)。僅發布靜態輸出至 gh-pages 根目錄，保留 .nojekyll 和 _next。不要發布專案根目錄。
+Node 24，npm ci，npm run dev。npm run pages 產生 .pages-build。執行 python tests/pages.py 需 Python Playwright（有 /usr/bin/chromium 優先使用，否則自動使用 Playwright 內建 Chromium）。測試涵蓋 19 個路徑、桌機與手機互動、資料排除及[截圖](qa/)。僅發布靜態輸出至 gh-pages 根目錄，保留 .nojekyll 和 _next。不要發布專案根目錄。跨代理接續進度與驗收交接請同步更新 [WORKLOG.md](WORKLOG.md) 與 [Issue #2](https://github.com/yoyo3316/hsiao-dermatology/issues/2)。
