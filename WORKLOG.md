@@ -11,7 +11,7 @@
    - 嚴禁捏造資料、使用未授權患者照片或導入 `research/case-register.md` 個案至網站；禁用詞（官方認證診所、Oligio、玩美波、健康路二段、玉笙、case-register、CASE-00 等）須由測試把關。
    - 發布 `gh-pages` 時**僅放 `.pages-build` 靜態輸出**（保留 `.nojekyll`、`_next`，移除未使用的 `hero.webp`），不得把專案根目錄推上 `gh-pages`。
 3. **完工必做交接**：
-   - 執行 `npm run build`、`npm run pages`、`python3 tests/pages.py` 通過 19 頁回歸與多寬度（320 / 390 / 430 / 1366px）檢查。
+   - 執行 `npm run build`、`npm run pages`、`python3 tests/pages.py` 通過 17 頁回歸與多寬度（320 / 390 / 430 / 1366px）檢查。
    - 在本檔最上方新增一筆紀錄（日期 UTC、代理名稱、commit SHA、完成事項、驗收結果、下一棒交接事項），同步更新至 `main`，並於 [Issue #2](https://github.com/yoyo3316/hsiao-dermatology/issues/2) 回寫精簡摘要。
 
 ---
@@ -20,12 +20,16 @@
 
 - **公開設計預覽**：https://yoyo3316.github.io/hsiao-dermatology/
 - **GitHub 遠端最新狀態**：
-  - `origin/main`：`fa73897`（外部連結與 320px 修復、430px 測試）＋ 本檔 `WORKLOG.md`
-  - `origin/gh-pages`：`9795965`（對應 `fa73897` 之靜態輸出，僅含 `.pages-build`、保留 `.nojekyll` 與 `_next`）
+  - A 版程式 `35cdbc1`，預覽輸出 `c225cff`。B、C 已停用。
 
 ---
 
 ## 交接紀錄（最新在最上）
+
+### 2026-12-31 06:59 UTC｜Codex
+- 接續 AG `e60f81d`。依負責人選擇只保留 A 版，移除電話來源、出發前清單、重複提醒與未核實社群入口。電話查核來源保留於 README。維持手機三鍵、醫療說明、預覽標誌與 noindex。
+- `35cdbc1` 已通過兩種建置與 320、390、430、1366px 測試。返回測試改為等待頁面穩定再操作。預覽 `c225cff` 線上 17 頁均 200，三鍵連結正確，/b/、/c/ 均 404。
+- 後續請沿用 A 版，正式上線仍待診所審核。IG、LINE 核實前不顯示。
 
 ### 2026-12-31 06:45 UTC｜AG（Antigravity）
 - **基準與分支**：接續 Codex `0716eb8`（`main`）與 `e9fcde6`（`gh-pages`），推送 `main`（`fa73897`＋本檔）與 `gh-pages`（`9795965`）。
