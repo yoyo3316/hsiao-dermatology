@@ -1,5 +1,5 @@
 :HL["/hsiao-dermatology/_next/static/css/0e2a9703986a035c.css","style"]
-:HL["/hsiao-dermatology/_next/static/css/fd4bb45392ba5bf9.css","style"]
+:HL["/hsiao-dermatology/_next/static/css/c1a1d8b4acd6f0e4.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"scar-guide","s":["_not-found","_global-error","icon.svg","robots.txt","sitemap.xml"]},"h":96,"c":"$Q2"}]]
-0:{"b":"0PIvWZIdZprHDWI-RevhW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"JWS7kLicAjjhlx5SJkY8z","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
