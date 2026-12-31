@@ -1,5 +1,5 @@
 :HL["/hsiao-dermatology/_next/static/css/0e2a9703986a035c.css","style"]
-:HL["/hsiao-dermatology/_next/static/css/865d9c08c0528afd.css","style"]
+:HL["/hsiao-dermatology/_next/static/css/f5a288b6b69b6a9f.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"cases","s":["_not-found","_global-error","icon.svg","robots.txt","sitemap.xml"]},"h":96,"c":"$Q2"}]]
-0:{"b":"4qfecHlP2sPJ9XTFUbQIb","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"L-w4CveqTrUfsLzkqkSlX","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
