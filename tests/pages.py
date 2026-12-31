@@ -36,7 +36,15 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
             assert page.locator('footer [href="tel:+88662645955"]').count()
             assert page.locator('footer a[href*="instagram.com/chia_jung0628"]').count()
             actions=page.locator(".dock" if w==390 else ".contact-actions")
-            queue, phone=actions.locator("a").all()
+            if w==390:
+                info, queue, phone=actions.locator("a").all()
+                assert info.inner_text().strip()=="門診資訊"
+                assert info.get_attribute("href")==f"/{project}/#contact"
+                assert page.locator("footer#contact").count()==1
+                assert info.bounding_box()["x"]==0
+                assert info.bounding_box()["y"]==queue.bounding_box()["y"]
+            else:
+                queue, phone=actions.locator("a").all()
             assert queue.inner_text().strip()=="門診叫號"
             assert queue.get_attribute("href")=="https://www.mainpi.com/query?i=3688"
             assert queue.get_attribute("target")=="_blank"
@@ -100,6 +108,13 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                 page.locator("dialog input").fill("ONDA")
                 page.locator("dialog a").first.click()
                 page.wait_for_url("**/onda/",timeout=3000)
+    page.set_viewport_size({"width":320,"height":640})
+    page.goto(base,wait_until="load")
+    page.evaluate("document.fonts.ready")
+    for link in page.locator(".dock a").all():
+        assert link.evaluate("a => a.scrollWidth <= a.clientWidth && a.offsetHeight === 55")
+    page.locator(".dock a").first.click()
+    page.wait_for_url(base+"#contact")
     assert not errors,errors
     server.shutdown()
     print("Pages paths, privacy and interactive checks passed.")

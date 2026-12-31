@@ -613,6 +613,10 @@ export function Footer() {
         衛教內容供參考，不能取代診療。
       </div>
       <div className="dock mobile">
+        <a href={route("/#contact")}>
+          <MapPin />
+          門診資訊
+        </a>
         <ContactLinks />
       </div>
     </>
