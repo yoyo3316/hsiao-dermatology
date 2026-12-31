@@ -40,6 +40,16 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                 page.get_by_text("清除勾選").click()
                 assert not page.locator("input[type=checkbox]").first.is_checked()
             if not route:
+                for i in range(6):
+                    page.locator(".needs button").nth(i).click()
+                    assert page.locator(".selection h3").inner_text()==page.locator(".needs button").nth(i).inner_text()
+                page.locator(".selection a").first.click()
+                page.wait_for_url("**/#photo-guide")
+                for i in (1,2,0):
+                    step=page.locator(".steps button").nth(i)
+                    step.click()
+                    assert step.get_attribute("aria-pressed")=="true"
+                page.goto(base,wait_until="networkidle")
                 page.locator(".actions button").click()
                 assert "mainpi" in page.locator("dialog a.row").first.get_attribute("href")
                 page.keyboard.press("Escape")

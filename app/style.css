@@ -988,3 +988,62 @@ header .pill:hover {
   padding-inline: 16px;
   letter-spacing: 0.04em;
 }
+.guide-note {
+  text-align: center;
+  margin: -22px auto 36px;
+  font-size: 14px;
+}
+.guide-inner {
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  align-items: center;
+  gap: 7%;
+}
+.steps button {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  color: #6e6156;
+}
+.steps span {
+  font: italic 22px Georgia;
+  color: #997652;
+}
+.steps [aria-pressed="true"] {
+  background: #f0e8dd;
+  color: #493927;
+  border-bottom-color: #9b805b;
+}
+.guide-text p {
+  min-height: 6.3em;
+}
+@media (max-width: 700px) {
+  .guide-note {
+    margin: -12px auto 30px;
+    max-width: 275px;
+  }
+  .guide-inner {
+    display: block;
+  }
+  .steps {
+    display: flex;
+    margin-bottom: 28px;
+  }
+  .steps button {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 14px;
+    padding: 10px 2px;
+  }
+  .guide-text h3 {
+    font-size: 20px;
+  }
+  .guide-text p {
+    min-height: 10.5em;
+  }
+}

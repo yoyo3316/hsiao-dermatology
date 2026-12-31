@@ -48,7 +48,7 @@ const nav = pagesPreview
       ["醫師介紹", "/doctor"],
       ["門診資訊", "/visit"],
       ["醫療設備", "/onda"],
-      ["常見問題", "/#faq"],
+      ["肌膚需求", "/#needs"],
       ["聯絡診所", "/#contact"],
     ]
   : [
@@ -89,12 +89,10 @@ const index = [
     : []),
   ["蕭嘉蓉醫師", "/doctor"],
   ["皮膚科門診", "/visit", "療程 診療 電話 時間 地址 台南 臺南 預約 掛號"],
-  ...(pagesPreview ? [] : concerns).map((v, i) => [
-    v,
-    "/?need=" + i + "#needs",
-  ]),
+  ...concerns.map((v, i) => [v, "/?need=" + i + "#needs"]),
   ...articles.map((a) => [a.title, "/" + a.slug, a.tag + a.lead]),
   ["常見問題", "/#faq"],
+  ["如何閱讀術前術後照片", "/#photo-guide", "術前術後 對照 案例 照片 比較"],
   ["一診候診進度", queue, "叫號 查號 排隊"],
   ["看診時間與出發前清單", "/visit#hours", "報到 門診表 時段"],
 ];
@@ -375,7 +373,9 @@ export function Home({ variant }: { variant: string }) {
           className="scroll"
           href={
             pagesPreview
-              ? "#clinic"
+              ? variant === "c"
+                ? "#clinic"
+                : "#needs"
               : variant === "a"
                 ? "#needs"
                 : variant === "b"
@@ -389,9 +389,10 @@ export function Home({ variant }: { variant: string }) {
       </section>
       {variant === "c" && <VisitIntro />}
       {!pagesPreview && variant === "b" && <Journal />}
-      {!pagesPreview && <Needs />}
+      <Needs />
       {variant !== "c" && <VisitIntro />}
       {!pagesPreview && variant !== "b" && <Journal />}
+      <PhotoGuide />
       <Faq />
     </div>
   );
@@ -420,6 +421,48 @@ function Face({ id }: { id: number }) {
     </svg>
   );
 }
+function PhotoGuide() {
+  const steps = [
+    [
+      "拍攝條件",
+      "角度、距離和光線相同嗎？",
+      "例如比較下顎線時，頭部稍微抬高，就可能讓輪廓看起來不同。先看耳朵和鼻尖的相對位置，再留意光源、表情與妝容。",
+    ],
+    [
+      "追蹤時間",
+      "兩張照片相隔多久？",
+      "留意照片標示的是當天、數週後，還是更長時間的追蹤。貼文發布日不一定是拍照日，沒有時間標記時，無法從照片推斷變化維持多久。",
+    ],
+    [
+      "療程紀錄",
+      "這段時間還做了什麼？",
+      "確認原文是否提到療程次數、合併項目或居家照護。單一個案的照片無法預測你的結果，諮詢時也可以一併詢問風險與其他選擇。",
+    ],
+  ];
+  const [step, choose] = useState(0);
+  return (
+    <section id="photo-guide" className="wrap">
+      <Heading en="PHOTO GUIDE" title="術前術後照片怎麼看？" />
+      <div className="guide-inner">
+        <div className="steps" role="group" aria-label="選擇照片比較重點">
+          {steps.map(([v], i) => (
+            <button key={v} aria-pressed={step === i} onClick={() => choose(i)}>
+              <span>0{i + 1}</span>
+              {v}
+            </button>
+          ))}
+        </div>
+        <div className="guide-text" aria-live="polite">
+          <h3>{steps[step][1]}</h3>
+          <p>{steps[step][2]}</p>
+          <a className="source" href={route("/visit#hours")}>
+            查看就診準備清單 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
 function Needs() {
   const [pick, set] = useState(-1);
   useEffect(() => {
@@ -429,6 +472,9 @@ function Needs() {
   return (
     <section id="needs" className="wrap">
       <Heading en="SKIN CONCERNS" title="依肌膚需求探索" />
+      <p className="guide-note">
+        選擇在意的部位或膚況，查看看診前可以準備的資訊。
+      </p>
       <div className="needs">
         {concerns.map((v, j) => (
           <button
@@ -447,23 +493,16 @@ function Needs() {
           <p>
             {
               [
-                "紋路在做表情時出現，還是放鬆時也看得到？可以先觀察差異。",
-                "在意的是皮膚緊實度，還是臉部形狀的變化？兩者的評估方向不同。",
-                "下巴輪廓可能與皮膚、脂肪及骨骼結構相關，需由醫師當面評估。",
-                "可以先區分平坦的色印、凹凸的疤痕，以及還在發炎的痘痘。",
-                "記下斑點的分布與變化，評估前避免自行使用刺激性的淡斑產品。",
-                "如果洗後常有緊繃感，先從水溫、洗臉方式與保濕時機看起。",
+                "想和醫師討論眼周或額頭的紋路嗎？可以先記下紋路在放鬆、微笑或皺眉時有什麼不同。",
+                "你在意的是臉頰、嘴角，還是下顎線？若想帶照片到診間，請盡量選擇頭部角度和表情相近的照片。",
+                "拍側面照時，抬頭或低頭都會改變下巴線條。自然平視，再比較同一側、相近距離的照片。",
+                "同一處皮膚在側光和正面光下，陰影深淺會不同。可以記下最在意的部位，以及近期是否持續長痘。",
+                "拍照時的光源和相機白平衡會影響膚色。可以帶同一地點、相近時段拍攝的原圖，和醫師討論變化。",
+                "可以記下緊繃或脫屑出現的時間、近期更換的產品，以及洗臉後的感受。這些細節有時很難從照片看出。",
               ][pick]
             }
           </p>
-          {articles
-            .filter((a) => a.need.includes(pick))
-            .map((a) => (
-              <Row key={a.slug} title={a.title} url={"/" + a.slug} />
-            ))}
-          {pick < 3 && (
-            <Row title="衛教｜電波、音波與微波比較" url="/compare" />
-          )}
+          <Row title="術前術後照片怎麼看？" url="#photo-guide" />
           <Row title="皮膚科門診" url="/visit" />
         </div>
       )}
