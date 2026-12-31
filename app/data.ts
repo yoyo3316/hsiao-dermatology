@@ -19,6 +19,7 @@ export const aesthetic = "06-263-4948",
   beautyCall = "tel:+88662634948",
   ig = "https://www.instagram.com/chia_jung0628/",
   city = "https://medicaltour-tainan.tncghb.gov.tw/medical/zh/hospital/43/",
+  landscape = process.env.NEXT_PUBLIC_LANDSCAPE || "",
   portrait = process.env.NEXT_PUBLIC_PORTRAIT || "";
 const interview =
   "https://www.tatlerasia.com/style/beauty/beautyskin-natural-sylfirmx-zh-hant";

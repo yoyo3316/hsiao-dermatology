@@ -23,6 +23,7 @@ import {
   beautyCall,
   ig,
   city,
+  landscape,
   portrait,
   full,
   address,
@@ -266,17 +267,26 @@ export function Home({ variant }: { variant: string }) {
         aria-label="品牌焦點"
       >
         <div className="visual">
-          {[portrait || "hero.webp", "still.webp", portrait || "hero.webp"].map(
-            (s, j) => (
+          {[
+            landscape || "hero.webp",
+            "still.webp",
+            portrait || "hero.webp",
+          ].map((s, j) => (
+            <picture key={j} aria-hidden={i !== j}>
+              {j === 0 && portrait && landscape !== portrait && (
+                <source
+                  media="(max-width: 700px)"
+                  srcSet={route("/" + portrait)}
+                />
+              )}
               <img
-                key={j}
                 className={i === j ? "on" : ""}
                 fetchPriority={i === j ? "high" : "low"}
                 src={route("/" + s)}
                 alt={portrait && j !== 1 ? "蕭嘉蓉醫師" : ""}
               />
-            ),
-          )}
+            </picture>
+          ))}
         </div>
         {(!portrait || i === 1) && (
           <small className="art-note">
@@ -338,7 +348,7 @@ export function Home({ variant }: { variant: string }) {
           <ChevronDown size={17} />
         </a>
       </section>
-      {variant === "c" && <VisitIntro />}
+      {variant === "c" && <VisitIntro photo="" />}
       {variant === "b" && <Journal />}
       <Needs />
       <section className="wrap menu-tech">
@@ -599,14 +609,14 @@ export function Footer() {
   );
 }
 
-function VisitIntro() {
+function VisitIntro({ photo = portrait }: { photo?: string }) {
   return (
     <section id="clinic" className="feature">
       <img
         loading="lazy"
-        src={route(portrait ? "/" + portrait : "/still.webp")}
-        alt={portrait ? "蕭嘉蓉醫師" : "AI 保養靜物示意"}
-        className={portrait ? "doctor-image" : ""}
+        src={route(photo ? "/" + photo : "/still.webp")}
+        alt={photo ? "蕭嘉蓉醫師" : "AI 保養靜物示意"}
+        className={photo ? "doctor-image" : ""}
       />
       <div>
         <Heading en="DERMATOLOGY" title="皮膚科門診" />

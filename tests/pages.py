@@ -39,6 +39,9 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                 page.wait_for_timeout(660)
                 Path("qa").mkdir(exist_ok=True)
                 page.screenshot(path="qa/"+(route.strip("/") or "home")+"-"+str(w)+".jpg",quality=85)
+            assert page.locator("meta[property='og:image']").get_attribute("content").endswith("/doctor-wide.jpg")
+            if route=="doctor/":
+                assert page.locator("img.portrait").get_attribute("src").endswith("/doctor.jpg")
             if route=="cases/":
                 assert page.locator("article img").count()==0
                 assert page.locator(".case-note").count()==1
@@ -52,6 +55,9 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                 assert page.locator("article .reference a").count()==1
             if not route:
                 assert page.locator("#journal .list a").count()==3
+                expected="doctor.jpg" if w<=700 else "doctor-wide.jpg"
+                assert page.locator(".visual img.on").evaluate("img=>img.currentSrc").endswith("/"+expected)
+                assert page.locator(".art-note").count()==0
             assert page.evaluate("document.documentElement.scrollWidth") == w
             assert "noindex" in page.locator("meta[name=robots]").first.get_attribute("content")
             for url in page.locator("a").evaluate_all("(links)=>links.map(a=>a.href)"):

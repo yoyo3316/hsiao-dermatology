@@ -6,6 +6,7 @@ import {
   aesthetic,
   beautyCall,
   tech,
+  landscape,
   portrait,
   ig,
   city,
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Props) {
     openGraph: {
       title,
       description,
-      images: ["/" + (portrait || "hero.webp")],
+      images: ["/" + (landscape || "hero.webp")],
       url: "/" + slug,
       locale: "zh_TW",
     },
@@ -169,25 +170,29 @@ export default async function Page({ params }: Props) {
         )}
         {slug === "doctor" && (
           <>
-            {portrait && (
-              <img
-                className="portrait"
-                src={route("/" + portrait)}
-                alt="蕭嘉蓉醫師"
-              />
-            )}
-            <p>{full}　／　臺南市南區</p>
-            <a className="source" href={ig}>
-              醫師個人 Instagram · @chia_jung0628（未驗證）↗
-            </a>
-            <h3>皮膚科專科醫師</h3>
-            <p>蕭嘉蓉醫師於民國 90 年（2001 年）通過皮膚科專科醫師甄審。</p>
-            <a
-              className="source"
-              href="https://www.derma.org.tw/resources/content.php?id=77"
-            >
-              臺灣皮膚科醫學會甄審名單 ↗
-            </a>
+            <div className={portrait ? "bio" : ""}>
+              {portrait && (
+                <img
+                  className="portrait"
+                  src={route("/" + portrait)}
+                  alt="蕭嘉蓉醫師"
+                />
+              )}
+              <div>
+                <p>{full}　／　臺南市南區</p>
+                <a className="source" href={ig}>
+                  醫師個人 Instagram · @chia_jung0628（未驗證）↗
+                </a>
+                <h3>皮膚科專科醫師</h3>
+                <p>蕭嘉蓉醫師於民國 90 年（2001 年）通過皮膚科專科醫師甄審。</p>
+                <a
+                  className="source"
+                  href="https://www.derma.org.tw/resources/content.php?id=77"
+                >
+                  臺灣皮膚科醫學會甄審名單 ↗
+                </a>
+              </div>
+            </div>
             <h3>與醫師討論肌膚變化</h3>
             <p>
               哪些變化最讓你在意？從什麼時候開始？看診前，把這兩個問題記下來。若遇到反覆出現、到診間卻已經消退的狀況，可以準備發作時的照片，向醫師說明。
