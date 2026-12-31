@@ -12,7 +12,7 @@ assert (root / ".nojekyll").exists()
 for f in root.rglob("*"):
     if f.is_file() and f.suffix in (".html",".js",".txt"):
         data=f.read_text()
-        assert not any(token in data for token in ("待醫師審閱","日常防曬，從用量","muse-review","localhost:3000","chatgpt.site")), f
+        assert not any(token in data for token in ("官方認證診所","Oligio","玩美波","健康路二段","玉笙","case-register","CASE-00","muse-review","localhost:3000","chatgpt.site")), f
 
 with TemporaryDirectory() as temp, sync_playwright() as p:
     Path(temp,project).symlink_to(root)
@@ -26,8 +26,32 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
     page.on("response",lambda r:errors.append(r.url) if r.status>=400 else None)
     for w in (390,1366):
         page.set_viewport_size({"width":w,"height":860})
-        for route in ("","b/","c/","visit/","onda/","doctor/"):
-            page.goto(base+route,wait_until="networkidle")
+        routes=[""]+[f.parent.name+"/" for f in root.glob("*/index.html") if f.parent.name not in ("404","_not-found")]
+        assert len(routes)==19,routes
+        for route in routes:
+            page.goto(base+route,wait_until="load")
+            page.evaluate("document.fonts.ready")
+            page.wait_for_timeout(160)
+            assert page.locator('footer [href="tel:+88662634948"]').count()
+            assert page.locator('footer [href="tel:+88662645955"]').count()
+            assert page.locator('footer a[href*="instagram.com/chia_jung0628"]').count()
+            if route in ("","treatments/","cases/","consultation/","doctor/","b/","c/"):
+                page.wait_for_timeout(660)
+                Path("qa").mkdir(exist_ok=True)
+                page.screenshot(path="qa/"+(route.strip("/") or "home")+"-"+str(w)+".jpg",quality=85)
+            if route=="cases/":
+                assert page.locator("article img").count()==0
+                assert page.locator(".case-note").count()==1
+            if route=="treatments/":
+                assert page.locator(".directory .list a").count()==9
+                page.get_by_role("button",name="音波",exact=True).click()
+                assert page.locator(".directory .list a").count()==2
+                page.get_by_role("button",name="全部",exact=True).click()
+            if route in ("consultation/","pigment/","scar-guide/"):
+                assert page.locator("article time").count()==1
+                assert page.locator("article .reference a").count()==1
+            if not route:
+                assert page.locator("#journal .list a").count()==3
             assert page.evaluate("document.documentElement.scrollWidth") == w
             assert "noindex" in page.locator("meta[name=robots]").first.get_attribute("content")
             for url in page.locator("a").evaluate_all("(links)=>links.map(a=>a.href)"):
