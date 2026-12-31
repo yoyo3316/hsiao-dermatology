@@ -1,15 +1,22 @@
 # 蕭嘉蓉皮膚科診所 · 網站設計預覽
 
-[首頁](https://yoyo3316.github.io/hsiao-dermatology/) · [日光靜物](https://yoyo3316.github.io/hsiao-dermatology/b/) · [墨綠肖像](https://yoyo3316.github.io/hsiao-dermatology/c/) · [門診資訊](https://yoyo3316.github.io/hsiao-dermatology/visit/)
+[首頁](https://yoyo3316.github.io/hsiao-dermatology/) · [日光靜物](https://yoyo3316.github.io/hsiao-dermatology/b/) · [墨綠肖像](https://yoyo3316.github.io/hsiao-dermatology/c/) · [門診資訊](https://yoyo3316.github.io/hsiao-dermatology/visit/) · [療程設備](https://yoyo3316.github.io/hsiao-dermatology/treatments/) · [衛教專欄](https://yoyo3316.github.io/hsiao-dermatology/#journal) · [療程案例](https://yoyo3316.github.io/hsiao-dermatology/cases/)
 
-## Muse 任務
+## 資料與公開範圍
 
-請先閱讀 [Issue #1](https://github.com/yoyo3316/hsiao-dermatology/issues/1) 及 [工作說明](MUSE.md)。本庫公開，僅回報統計與非患者來源。禁止提交任何患者資料、個案連結、照片及同意書。所有個案都需要獨立的授權與人工審查。
+依 [Issue #2](https://github.com/yoyo3316/hsiao-dermatology/issues/2) 及 [Muse 查核摘要](research/2026-12-31-public-research.md) 製作。依負責人決定，公開貼文原始網址可列入 research 研究清冊。這是公開儲存庫，清冊不可視為私密空間。只記必要的公開線索，不上傳患者姓名、照片、截圖、病歷或授權文件。公開發文不等於同意再利用。網站不得從個案清冊產生連結或內容。6 組候選均未授權，官網案例頁只有整理中說明及諮詢入口。
 
-## 開發與測試
+[健保署](https://data.gov.tw/dataset/39283) 登記名稱為蕭嘉蓉皮膚科專科診所，3505330239，臺南市南區健康路一段 415、417 號，依政府資料開放授權條款第 1 版使用。[一診](https://www.mainpi.com/query?i=3688) 提供報到時間與叫號。門診總機 06-264-5955，醫美諮詢 06-263-4948，對照診所公開資料與[市府電話資料](https://medicaltour-tainan.tncghb.gov.tw/medical/zh/hospital/43/)，不沿用舊療程清單。
 
-使用 Node 24，執行 npm ci、npm run dev。以 npm run pages 產生 GitHub Pages 靜態檔至 .pages-build，保留 .nojekyll 和 _next 目錄。以 Python Playwright 和 /usr/bin/chromium 執行 python tests/pages.py。Pages 使用 gh-pages 分支根目錄。
+網站為公開設計預覽，禁止索引，未開放線上掛號。九個療程主題只整理公開介紹，不宣稱設備認證或即時供應。三篇衛教為編輯摘要，附來源日期及連結。示意照片標注 AI，花瓣線標為本案暫用設計。經授權的醫師照片可放入 public/doctor.jpg、doctor.png 或 doctor.webp，重新建置後用於首頁人像、門診區、醫師頁及分享圖。不得把未授權檔案放入 public。
 
-## 內容
+## 待診所確認
 
-本版為設計預覽，未開放線上掛號，無患者案例或衛教草稿。人物和靜物為 AI 生成示意。院所登記資料來源為[健保署](https://data.gov.tw/dataset/39283)，依政府資料開放授權條款第 1 版使用。看診時段參考 [MainPI](https://www.mainpi.com/query?i=3688)，以診所公告為準。醫師及設備來源見各頁。
+- 醫師形象原圖、正式標誌、診所環境與設備照片及用途授權。
+- 現行服務、機型、耗材、原廠認證、核准用途、時間、費用及風險。ONDA 名錄查核結果不一致。
+- LINE 官方 ID、醫師個人 IG 驗證、醫美電話受理時間與實際門診異動。
+- 個案歸屬、拍攝日期及使用範圍，患者授權、醫師及法遵核准。正式上線前另審衛教、標語與醫療文字。
+
+## 開發與驗收
+
+Node 24，npm ci，npm run dev。npm run pages 產生 .pages-build。執行 python tests/pages.py 需 Python Playwright 和 /usr/bin/chromium。測試涵蓋 19 個路徑、桌機與手機互動、資料排除及[截圖](qa/)。僅發布靜態輸出至 gh-pages 根目錄，保留 .nojekyll 和 _next。不要發布專案根目錄。
