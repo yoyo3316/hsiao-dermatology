@@ -20,11 +20,25 @@
 
 - **公開設計預覽**：https://yoyo3316.github.io/hsiao-dermatology/
 - **GitHub 遠端最新狀態**：
-  - A 版程式 `ece7124`，預覽輸出 `9eb38bf`。B、C 已停用。
+  - A 版程式 `ece7124`、預覽輸出 `9eb38bf`（17 頁，B、C 已停用）；研究檔案 `97dd1b8`、`92a2f82`。
+- **負責人最新決策（2026-12-31 11:50 UTC）**：
+  - `CONV-1～CONV-5` 與上線前網站合規改版**暫緩施工，等醫師／診所補齊資料後再一次實作上站**；本輪先同步公開版補件檢核表（[docs/clinic-intake-checklist.md](docs/clinic-intake-checklist.md)）與交接紀錄，**不更動網站程式碼與 `gh-pages`**。
 
 ---
 
 ## 交接紀錄（最新在最上）
+
+### 2026-12-31 11:55 UTC｜AG（Antigravity）
+- **基準與範圍**：同步 `origin/main` `92a2f82`（含 `consumer-conversion-research.md`、`homepage-cases.md`、`keyword-ads-viral-research.md` 與 Issue #2 `CONV-1～CONV-5`），完成上線前置、台灣醫療法規逐頁體檢、SEO、轉換健檢與診所補件規格盤點；依負責人指示先不動網站程式與 `gh-pages`，僅提交公開安全之 [docs/clinic-intake-checklist.md](docs/clinic-intake-checklist.md) 與更新本檔／Issue #2 交接。
+- **盤點出之 4 項正式上線前必過法規與技術閘門（待醫師補件後一併施工）**：
+  1. **首頁法定禁止轉錄聲明**：依《醫療機構網際網路資訊管理辦法》第 4 條補上禁止轉錄聲明。
+  2. **清理風險外連改列 TFDA 字號**：移除 `/sylfirm/`・`/consultation/` 的 Tatler 商業合作專訪外連（避免《醫療法》第 86 條第 5 款風險）、`/onda/` 國外 DEKA 英文站外連、`/thermage/`・`/focused-ultrasound/` 未驗證個人 IG 貼文外連；`/consultation/` 改由醫師原創撰寫，3 篇衛教補製作／更新日期與審閱醫師署名。
+  3. **補 `/privacy/` 隱私權政策頁與技術對齊**：建立 `/privacy/` 並納入 `app/sitemap.ts`（總頁數 17 → 18 頁，須同步更新 `tests/pages.py` 頁數斷言）；統一 `app/[slug]/page.tsx`（無尾斜線）與 `app/sitemap.ts`（帶尾斜線）canonical 格式；頁尾補開業執照字號與負責醫師姓名。
+  4. **4 處收錄封鎖點（僅在文案簽核＋臺南市衛生局 `(民)衛醫政S05` 備查＋自有網域就緒後解鎖）**：`app/data.ts`（`pagesPreview`）、`app/layout.tsx`（`noindex, nofollow`）、`app/robots.ts`、`next.config.mjs` L34（`X-Robots-Tag: noindex, nofollow` 與 `Referrer-Policy`）。
+- **交棒給下一位代理（GPT/Codex 或 AG）**：
+  - **請先等待醫師／診所回收 [docs/clinic-intake-checklist.md](docs/clinic-intake-checklist.md) 資料**，切勿於未收到資料前預填推測數值或提前解鎖 `noindex`。
+  - 收到診所補件後，建議依序一次執行：① 上述 4 項法規與技術改版 → ② `CONV-1～CONV-5`（首屏專科與 Google 評價連結、去「待確認」灰框、療程 6–7 格決策卡與核定費用區間、LINE 官方帳號整合與療程頁撥號分流、案例頁降權維持 0 未授權）→ ③ 醫師簽核＋衛生局備查 → ④ `SEO-1～SEO-6` 綁正式網域上線。
+  - 行銷／廣告策略與內部預算手冊屬非公開操作資料，已交付負責人本地留存，**不寫入本公開儲存庫**。
 
 ### 2026-12-31 07:31 UTC｜Codex
 - `ece7124`、Pages `9eb38bf`。六個膚況按鈕增加外框、展開符號與選取狀態。健保資料顯名移入頁尾「網站資訊」。[首頁案例研究](research/homepage-cases.md)建議先審核再設手動輪播，未使用患者素材。
@@ -67,19 +81,27 @@
 
 ## 後續待辦總表
 
-### A. 必須由診所確認／提供（未確認前不得臆測或上站）
+### A. 必須由診所確認／提供（詳見 [docs/clinic-intake-checklist.md](docs/clinic-intake-checklist.md)，未確認前不得臆測）
 - [ ] **正式標誌**：向量原檔（SVG/AI）、商標權利與使用授權（替換暫用 `app/icon.svg`）。
 - [ ] **照片授權**：確認 2 張醫師原照公開官網使用權；提供已授權之診所外觀、環境與設備實機照。
-- [ ] **實際療程及機型**：逐項確認現行供應項目、衛福部醫療器材許可證品名／型號、原廠認證（含 ONDA PRO 名錄不一致核對）、費用與風險說明。
+- [ ] **實際療程及機型**：逐項確認現行供應項目、衛福部 TFDA 許可證品名／字號、原廠認證（含 ONDA PRO 書面確認）、核定價格區間、維持期／恢復期與禁忌副作用。
 - [ ] **LINE 官方帳號**：提供正式 LINE ID 與加入連結。
-- [ ] **聯絡與門診資訊**：確認醫美專線 `06-263-4948` 受理時間、現場掛號截止、班表與醫師個人 IG（`@chia_jung0628`）驗證及刊登意願。
-- [ ] **案例授權**：確認 `CASE-001`～`CASE-006` 患者來源、追蹤間隔、未裁切原圖與書面肖像／個資同意書（目前刊登 0）。
-- [ ] **醫療文案與法遵審查**：由醫師與法遵完成全站文案審核，並於正式開站前辦理醫療機構網際網路資訊備查。
+- [ ] **聯絡與門診資訊**：確認開業執照字號、醫美專線 `06-263-4948` 受理時間、現場掛號截止、班表、個資聯絡窗口、Google 商家檔案權限與醫師個人 IG（`@chia_jung0628`）刊登意願。
+- [ ] **醫師原創介紹與醫療文案審查**：提供 `/doctor/` 與改寫 `/consultation/` 之醫師原創內容，並由醫師與法遵完成全站文案審核及臺南市衛生局 `(民)衛醫政S05` 備查。
+- [ ] **案例授權（不阻塞第一階段上線）**：確認研究清冊候選之患者來源、追蹤間隔、未裁切原圖與書面肖像／個資同意書（目前刊登 0）。
 
-### B. 正式上線階段（須等 A 項簽核後執行，對應 Issue #2 SEO-1～SEO-6）
-- [ ] **SEO-1**：綁定診所自有網域、HTTPS、統一轉址，更新 `SITE_URL` / canonical / sitemap / OG。
-- [ ] **SEO-2**：關閉 `pagesPreview` 橫幅、下架 B/C 提案頁或設不公開、移除 `noindex` 與開放 `robots.txt`。
-- [ ] **SEO-3**：設定 Google Search Console 與 Bing Webmaster，提交 sitemap 並追蹤收錄。
-- [ ] **SEO-4**：擴充 `MedicalClinic` Schema（`sameAs`、`openingHours`、`geo`、`hasMap`、分列電話）與醫師頁 `Physician` Schema。
+### B. 醫師補齊資料後一次施工（對應法規閘門＋Issue #2 `CONV-1～CONV-5`）
+- [ ] **法規必改**：首頁補第 4 條禁止轉錄聲明；移除商業專訪／國外原廠英文站／未驗證個人 IG 外連改列 TFDA 字號；衛教補製作更新日與醫師署名；建立 `/privacy/`（17 → 18 頁，更新 `sitemap.ts` 與 `tests/pages.py`）；統一 canonical 尾斜線。
+- [ ] **CONV-1**：首頁第一屏補醫師專科資格摘要與 Google 商家檔案連結（星等／則數須定期核對真實性）。
+- [ ] **CONV-2**：療程頁補核定費用／區間與「影響價格因素」（僅填診所核定標準價格，無促銷優惠）。
+- [ ] **CONV-3**：療程頁去「待確認」灰框與查核語氣，補齊 7 大決策與風險資訊。
+- [ ] **CONV-4**：手機固定底列維持便利撥號與導航，待官方 LINE ID 確認後整合並留意療程頁醫美專線分流（同步調整 `tests/pages.py` 斷言）。
+- [ ] **CONV-5**：案例頁維持衛教脈絡佔位（未授權不上架、不與促銷綁定；主選單可視需求降權）。
+
+### C. 正式上線階段（須等 A、B 項簽核並完成衛生局備查後執行，對應 Issue #2 `SEO-1～SEO-6`）
+- [ ] **SEO-1**：綁定診所自有網域、HTTPS、www／裸網域 301 統一轉址，更新 `SITE_URL` / canonical / sitemap / OG。
+- [ ] **SEO-2**：關閉 `pagesPreview` 橫幅、移除 `app/layout.tsx` `noindex`、開放 `app/robots.ts` 指向 sitemap、移除 `next.config.mjs` L34 `X-Robots-Tag`（B/C 頁已停用）。
+- [ ] **SEO-3**：設定 Google Search Console（DNS TXT 驗證）與 Bing Webmaster，提交 18 頁 sitemap 並追蹤收錄。
+- [ ] **SEO-4**：擴充 `MedicalClinic` Schema（`sameAs`、`openingHoursSpecification`、`geo`、`hasMap`、雙電話）與 `/doctor/` 頁 `Physician` Schema。
 - [ ] **SEO-5**：確認品牌字「蕭嘉蓉皮膚科診所」標題結構、療程頁與醫師署名衛教更新機制。
-- [ ] **SEO-6**：串聯粉專 About、IG bio、LINE 官方帳號與 Google 商家檔案連回正式官網。
+- [ ] **SEO-6**：串聯粉專 About、LINE 官方帳號、Google 商家檔案（及核准公開之 IG）連回正式官網。
