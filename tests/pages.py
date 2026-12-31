@@ -35,6 +35,19 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
             assert page.locator('footer [href="tel:+88662634948"]').count()
             assert page.locator('footer [href="tel:+88662645955"]').count()
             assert page.locator('footer a[href*="instagram.com/chia_jung0628"]').count()
+            actions=page.locator(".dock" if w==390 else ".contact-actions")
+            queue, phone=actions.locator("a").all()
+            assert queue.inner_text().strip()=="門診叫號"
+            assert queue.get_attribute("href")=="https://www.mainpi.com/query?i=3688"
+            assert queue.get_attribute("target")=="_blank"
+            assert phone.get_attribute("href")=="tel:+88662645955"
+            left,right=queue.bounding_box(),phone.bounding_box()
+            assert left["y"]==right["y"] and left["x"]<right["x"] and right["x"]+right["width"]<=w
+            if w==390:
+                assert left["y"]+left["height"]==860
+            if not route and w==1366:
+                page.locator("footer").screenshot(path="qa/footer-1366.jpg",quality=85)
+                page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
             if route in ("","treatments/","cases/","consultation/","doctor/","b/","c/"):
                 page.wait_for_timeout(660)
                 Path("qa").mkdir(exist_ok=True)

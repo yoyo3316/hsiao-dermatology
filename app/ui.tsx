@@ -12,6 +12,7 @@ import {
   ArrowLeft,
   MapPin,
   Clock3,
+  ListOrdered,
   Plus,
   Check,
 } from "lucide-react";
@@ -528,6 +529,26 @@ export function Directory() {
     </div>
   );
 }
+function ContactLinks() {
+  return (
+    <>
+      <a
+        href={queue}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="門診叫號，查看一診候診進度（另開視窗）"
+      >
+        <ListOrdered />
+        門診叫號
+      </a>
+      <a href={call}>
+        <Phone />
+        電話洽詢
+      </a>
+    </>
+  );
+}
+
 export function Footer() {
   return (
     <>
@@ -562,13 +583,9 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <a className="outline" href={call}>
-            電話洽詢
-            <ArrowUpRight size={17} />
-          </a>
-          <a className="source" href={queue} target="_blank" rel="noreferrer">
-            一診候診進度 ↗
-          </a>
+          <div className="contact-actions">
+            <ContactLinks />
+          </div>
           <a
             className="source"
             href={facebook}
@@ -596,14 +613,7 @@ export function Footer() {
         衛教內容供參考，不能取代診療。
       </div>
       <div className="dock mobile">
-        <a href={route("/#contact")}>
-          <MapPin />
-          門診資訊
-        </a>
-        <a href={call}>
-          <Phone />
-          電話洽詢
-        </a>
+        <ContactLinks />
       </div>
     </>
   );
